@@ -1,0 +1,117 @@
+syntax = "proto3";
+
+option csharp_namespace = "net10.Grpc";
+
+package todos;
+
+// Todo 服務定義
+service TodoService {
+  // 取得所有 Todos
+  rpc GetAllTodos (GetAllTodosRequest) returns (GetAllTodosResponse);
+  
+  // 根據 ID 取得單一 Todo
+  rpc GetTodoById (GetTodoByIdRequest) returns (GetTodoByIdResponse);
+  
+  // 建立新的 Todo
+  rpc CreateTodo (CreateTodoRequest) returns (CreateTodoResponse);
+  
+  // 更新 Todo
+  rpc UpdateTodo (UpdateTodoRequest) returns (UpdateTodoResponse);
+  
+  // 刪除 Todo
+  rpc DeleteTodo (DeleteTodoRequest) returns (DeleteTodoResponse);
+  
+  // 串流傳送所有 Todos (Server Streaming)
+  rpc StreamTodos (StreamTodosRequest) returns (stream TodoItem);
+  
+  // 批次建立 Todos (Client Streaming)
+  rpc BatchCreateTodos (stream CreateTodoRequest) returns (BatchCreateTodosResponse);
+  
+  // 雙向串流：即時同步 Todos (Bidirectional Streaming)
+  rpc SyncTodos (stream TodoSyncMessage) returns (stream TodoSyncMessage);
+}
+
+// 訊息定義
+message TodoItem {
+  int32 id = 1;
+  string title = 2;
+  string due_by = 3;  // 日期格式: YYYY-MM-DD
+  bool is_complete = 4;
+}
+
+message GetAllTodosRequest {
+  // 可以加入分頁參數
+  int32 page_size = 1;
+  int32 page_number = 2;
+}
+
+message GetAllTodosResponse {
+  repeated TodoItem todos = 1;
+  int32 total_count = 2;
+}
+
+message GetTodoByIdRequest {
+  int32 id = 1;
+}
+
+message GetTodoByIdResponse {
+  TodoItem todo = 1;
+  bool found = 2;
+}
+
+message CreateTodoRequest {
+  string title = 1;
+  string due_by = 2;
+  bool is_complete = 3;
+}
+
+message CreateTodoResponse {
+  TodoItem todo = 1;
+  bool success = 2;
+  string message = 3;
+}
+
+message UpdateTodoRequest {
+  int32 id = 1;
+  string title = 2;
+  string due_by = 3;
+  bool is_complete = 4;
+}
+
+message UpdateTodoResponse {
+  TodoItem todo = 1;
+  bool success = 2;
+  string message = 3;
+}
+
+message DeleteTodoRequest {
+  int32 id = 1;
+}
+
+message DeleteTodoResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message StreamTodosRequest {
+  int32 delay_ms = 1;  // 每個項目之間的延遲（毫秒）
+}
+
+message BatchCreateTodosResponse {
+  repeated TodoItem todos = 1;
+  int32 created_count = 2;
+  string message = 3;
+}
+
+message TodoSyncMessage {
+  enum SyncAction {
+    UNKNOWN = 0;
+    CREATE = 1;
+    UPDATE = 2;
+    DELETE = 3;
+  }
+  
+  SyncAction action = 1;
+  TodoItem todo = 2;
+  string timestamp = 3;
+}

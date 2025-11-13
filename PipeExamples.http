@@ -1,0 +1,96 @@
+### .NET 10 PipeReader/PipeWriter 範例測試
+
+@baseUrl = http://localhost:5000
+
+### 範例 1: 使用 PipeWriter 序列化並傳送 Todos
+GET {{baseUrl}}/pipe/write-todos
+Accept: application/json
+
+### 範例 2: 使用 PipeReader 接收並反序列化 Todos
+POST {{baseUrl}}/pipe/read-todos
+Content-Type: application/json
+
+[
+  {
+    "id": 100,
+    "title": "透過 PipeReader 建立的任務 1",
+    "dueBy": "2025-11-15",
+    "isComplete": false
+  },
+  {
+    "id": 101,
+    "title": "透過 PipeReader 建立的任務 2",
+    "dueBy": "2025-11-20",
+    "isComplete": false
+  }
+]
+
+### 範例 3: 串流處理大量資料 (10000 筆)
+GET {{baseUrl}}/pipe/stream-large-data
+Accept: application/json
+
+### 範例 4: Pipe 資料轉換
+POST {{baseUrl}}/pipe/transform
+Content-Type: application/json
+
+[
+  {
+    "id": 200,
+    "title": "需要轉換的任務 1",
+    "dueBy": "2025-11-25"
+  },
+  {
+    "id": 201,
+    "title": "需要轉換的任務 2",
+    "dueBy": "2025-11-30"
+  }
+]
+
+### 範例 5: 效能比較 (PipeWriter vs MemoryStream) - 包含記憶體和 GC 統計
+# 測試 1000 筆資料
+GET {{baseUrl}}/pipe/performance-comparison/1000
+Accept: application/json
+
+### 範例 5-2: 效能比較 - 測試 5000 筆資料
+GET {{baseUrl}}/pipe/performance-comparison/5000
+Accept: application/json
+
+### 範例 5-3: 效能比較 - 測試 10000 筆資料
+GET {{baseUrl}}/pipe/performance-comparison/10000
+Accept: application/json
+
+### 範例 5-4: 效能比較 - 測試 50000 筆資料（大量資料）
+GET {{baseUrl}}/pipe/performance-comparison/50000
+Accept: application/json
+
+### 範例 6: REST API vs gRPC 效能比較
+# 測試 1000 筆資料
+GET {{baseUrl}}/api-comparison/1000
+Accept: application/json
+
+### 範例 6-2: REST API vs gRPC - 測試 5000 筆資料
+GET {{baseUrl}}/api-comparison/5000
+Accept: application/json
+
+### 範例 6-3: REST API vs gRPC - 測試 10000 筆資料
+GET {{baseUrl}}/api-comparison/10000
+Accept: application/json
+
+### 範例 6-4: REST API vs gRPC - 測試 50000 筆資料（大量資料）
+GET {{baseUrl}}/api-comparison/50000
+Accept: application/json
+
+### 原有的 Todos API (參考用)
+GET {{baseUrl}}/todos
+Accept: application/json
+
+###
+POST {{baseUrl}}/todos
+Content-Type: application/json
+
+{
+  "id": 10,
+  "title": "測試新任務",
+  "dueBy": "2025-11-15",
+  "isComplete": false
+}
